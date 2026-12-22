@@ -40,6 +40,11 @@ footer{background:#111737;color:#ccd5f2;padding:34px max(5vw,18px);font-size:15p
 h1{font-size:clamp(34px,4.6vw,54px)}.small{font-size:15px;color:var(--mid)}
 .read{max-width:720px;margin:auto;font-size:19px;line-height:1.65}.read h1{margin:8px 0 28px}.read>img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:30px}.read p{margin:0 0 20px}.read h2{font-size:29px;margin:42px 0 14px}.read h3{margin:26px 0 8px}.read ul,.read ol{margin:0 0 20px;padding-left:24px}.read li{margin-bottom:9px}
 .read table{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:17px}.read th,.read td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-@media(max-width:940px){nav{display:none}.hero .in,.vid .in{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}form{max-width:520px}}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:28px}.cta span{color:#dfe5f7;font-size:16px}
+.hv{margin:0}.hv video{box-shadow:0 18px 50px rgba(8,12,40,.45)}.hv figcaption{margin-top:14px;font-size:16px;color:#dfe5f7;max-width:60ch}.hv b{color:#fff}
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.start .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,420px);gap:clamp(28px,5vw,72px);align-items:start}.start form{box-shadow:0 10px 34px rgba(8,12,40,.16);border:1px solid var(--line);scroll-margin-top:90px}
+.steps.col{grid-template-columns:minmax(0,1fr);gap:22px}
+@media(max-width:940px){.start .in{grid-template-columns:minmax(0,1fr)}nav{display:none}.hero .in,.vid .in{grid-template-columns:minmax(0,1fr)}.four{grid-template-columns:repeat(2,minmax(0,1fr))}form{max-width:520px}}
 @media(max-width:640px){.posts,.res .posts,.res .three{grid-template-columns:minmax(0,1fr)}.read{font-size:18px}.stats,.steps,.two,.fee .in,.homes{grid-template-columns:minmax(0,1fr)}.home,.home:nth-child(-n+2){grid-column:auto}.brand{font-size:17px}.brand img{height:36px}header .in{gap:12px}.tel{font-size:15px}.hero::before{background:rgba(15,20,52,.68)}.four{gap:20px 16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
