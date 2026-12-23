@@ -1,0 +1,27 @@
+name: Showing calendar
+on:
+  schedule: [{cron: '7,22,37,52 * * * *'}]
+  workflow_dispatch:
+permissions: {contents: write, pages: write}
+concurrency: {group: showings, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/showings/build.py showings
+        env:
+          HOSTAWAY_ACCOUNT_ID: ${{ secrets.HOSTAWAY_ACCOUNT_ID }}
+          HOSTAWAY_API_KEY: ${{ secrets.HOSTAWAY_API_KEY }}
+      - name: Publish
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          git config user.name showings-bot
+          git config user.email showings-bot@users.noreply.github.com
+          git add showings
+          git diff --cached --quiet && exit 0
+          git commit -qm "Showing calendar refresh"
+          git pull -q --rebase && git push -q
+          # pushes made with the workflow token do not start a Pages build, so ask for one
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
