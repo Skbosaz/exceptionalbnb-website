@@ -1,6 +1,6 @@
 name: Showing calendar
 on:
-  schedule: [{cron: '7,22,37,52 * * * *'}]
+  schedule: [{cron: '4,19,34,49 * * * *'}]
   workflow_dispatch:
 permissions: {contents: write, pages: write}
 concurrency: {group: showings, cancel-in-progress: false}
