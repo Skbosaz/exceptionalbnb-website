@@ -9,6 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Check the live page (information only)
+        continue-on-error: true
+        run: |
+          for f in "" 62nd.ics hillery.ics; do
+            curl -sS -m 20 -L -o page -w "%{http_code} %{content_type} $f\n" "https://exceptionalbnb.com/showings/$f"
+            grep -o 'Bookings last checked[^<]*\|X-WR-CALNAME.*\|<h2>[^<]*' page || true
+          done
       - uses: actions/checkout@v4
       - run: python3 .github/showings/build.py showings
         env:
